@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.database import create_db_and_tables
 
+from app.routers import eligibility_sessions, sites
+
 app = FastAPI(title="Inherent's Technical Assesment App")
 
 # Configuration CORS
@@ -22,6 +24,10 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
+
+# Routes
+app.include_router(eligibility_sessions.router)
+app.include_router(sites.router)
 
 @app.get("/")
 def root():
