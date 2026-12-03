@@ -3,7 +3,7 @@ pandas
 openpyxl
 pathlib
 argparse
-json
+#json
 pytest
 httpx2
 sqlmodel
