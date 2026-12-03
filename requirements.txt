@@ -1,0 +1,10 @@
+fastapi
+pandas
+openpyxl
+pathlib
+argparse
+json
+pytest
+httpx2
+sqlmodel
+pwdlib
