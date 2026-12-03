@@ -5,6 +5,6 @@ pathlib
 argparse
 #json
 pytest
-httpx2
+#httpx2
 sqlmodel
 pwdlib

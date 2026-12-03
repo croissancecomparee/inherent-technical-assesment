@@ -1,12 +1,12 @@
 from sqlmodel import Session
 
-from app.models.user import User
-from app.schemas.user import UserCreate
+from app.models.session import EligibilitySession
+from app.schemas.session import EligibilitySessionCreate
 from app.repositories import user_repository
 
-def register_user(
+def register_eligibility_session(
     session: Session,
-    user_data: UserCreate,
+    user_data: EligibilitySessionCreate,
 ):
     existing_user = user_repository.get_user_by_email(
         session,
