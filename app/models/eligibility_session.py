@@ -2,7 +2,7 @@ from typing import Optional
 from sqlmodel import SQLModel, Field, Relationship
 
 class EligibilitySession(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
+    id: int = Field(default=None, primary_key=True)
     name: str = Field(min_length=3, max_length=255)
     code: str = Field(
         min_length=5,
