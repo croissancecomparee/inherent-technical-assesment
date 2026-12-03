@@ -27,7 +27,7 @@ def on_startup():
 
 # Routes
 app.include_router(eligibility_session.router)
-app.include_router(site.router)
+app.include_router(site_router.router)
 
 @app.get("/")
 def root():

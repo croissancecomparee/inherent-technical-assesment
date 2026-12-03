@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session
 
@@ -11,7 +13,7 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=list[SiteRead])
+@router.get("", response_model=List[SiteRead])
 def get_sites(
     session_id: int,
     db: Session = Depends(get_session)
