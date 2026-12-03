@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
 
 from app.core.database import get_session
+from app.schemas.paginated_response import PaginatedResponse
 from app.schemas.eligibility_session import (
     EligibilitySessionCreate,
     EligibilitySessionRead
@@ -25,7 +26,7 @@ def create_session(
     return service.create_session(db, data.name)
 
 
-@router.get("", response_model=List[EligibilitySessionRead])
+@router.get("", response_model=PaginatedResponse[EligibilitySessionRead])
 def get_sessions(db: Session = Depends(get_session)):
     return service.get_all_sessions(db)
 

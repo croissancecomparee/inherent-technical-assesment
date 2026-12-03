@@ -6,6 +6,10 @@ def get_all(db: Session):
     statement = select(EligibilitySession)
     return db.exec(statement).all()
 
+def count_all(db: Session) -> int:
+    statement = select(EligibilitySession)
+    return len(db.exec(statement).all())
+
 def get_by_id(db: Session, session_id: int):
     return db.get(EligibilitySession, session_id)
 

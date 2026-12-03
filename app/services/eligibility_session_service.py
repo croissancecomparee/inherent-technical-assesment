@@ -3,10 +3,14 @@ from sqlmodel import Session as DBSession
 from app.models.eligibility_session import EligibilitySession
 from app.repositories import eligibility_session_repository as repository
 from app.core.security import generate_session_code
+from app.schemas.paginated_response import PaginatedResponse
 
 
 def get_all_sessions(db: DBSession):
-    return repository.get_all(db)
+    sessions = repository.get_all(db)
+    total = repository.count_all(db)
+
+    return PaginatedResponse(items=sessions, itemCount=len(sessions), totalItemCount=total)
 
 
 def create_session(db: DBSession, name: str):
