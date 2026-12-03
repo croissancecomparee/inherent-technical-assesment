@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
 
@@ -23,7 +25,7 @@ def create_session(
     return service.create_session(db, data.name)
 
 
-@router.get("", response_model=list[EligibilitySessionRead])
+@router.get("", response_model=List[EligibilitySessionRead])
 def get_sessions(db: Session = Depends(get_session)):
     return service.get_all_sessions(db)
 

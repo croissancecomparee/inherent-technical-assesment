@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.database import create_db_and_tables
 
-from app.routers import eligibility_session, site
+from app.routers import eligibility_session, site_router
 
 app = FastAPI(title="Inherent's Technical Assesment App")
 
