@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.core.database import create_db_and_tables
+
 app = FastAPI(title="Inherent's Technical Assesment App")
 
 # Configuration CORS
@@ -17,6 +19,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.on_event("startup")
+def on_startup():
+    create_db_and_tables()
 
 @app.get("/")
 def root():
