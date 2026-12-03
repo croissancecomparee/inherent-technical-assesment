@@ -1,28 +1,29 @@
-from sqlmodel import Session
+from sqlmodel import Session as DBSession
 
-from app.models.session import EligibilitySession
-from app.schemas.session import EligibilitySessionCreate
-from app.repositories import user_repository
+from app.models.eligibility_session import EligibilitySession
+from app.repositories import eligibility_session_repository as repository
+from app.core.security import generate_session_code
 
-def register_eligibility_session(
-    session: Session,
-    user_data: EligibilitySessionCreate,
-):
-    existing_user = user_repository.get_user_by_email(
-        session,
-        user_data.email
+
+def get_all_sessions(db: DBSession):
+    return repository.get_all(db)
+
+
+def create_session(db: DBSession, name: str):
+    session = EligibilitySession(
+        name=name,
+        code=generate_session_code()
     )
 
-    if existing_user:
-        raise ValueError("Email already registered")
+    return repository.create(db, session)
 
-    # to do
-    # hachage du mot de passe
 
-    user = User(
-        email=user_data.email,
-        username=user_data.username,
-        hashed_password="hash_to_generate",
-    )
+def delete_session(db: DBSession, session_id: int):
+    session = repository.get_by_id(db, session_id)
 
-    return user_repository.create_user(session, user)
+    if session is None:
+        return None
+
+    repository.delete(db, session)
+
+    return session
