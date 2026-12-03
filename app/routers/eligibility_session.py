@@ -30,12 +30,12 @@ def get_sessions(db: Session = Depends(get_session)):
     return service.get_all_sessions(db)
 
 
-@router.delete("/{session_id}", status_code=204)
+@router.delete("/{code}", status_code=204)
 def delete_session(
-    session_id: int,
+    code: str,
     db: Session = Depends(get_session)
 ):
-    session = service.delete_session(db, session_id)
+    session = service.delete_session(db, code)
 
     if session is None:
         raise HTTPException(

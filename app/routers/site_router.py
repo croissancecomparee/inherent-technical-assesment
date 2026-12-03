@@ -8,17 +8,17 @@ from app.schemas.site import SiteCreate, SiteRead
 from app.services import site_service as service
 
 router = APIRouter(
-    prefix="/sessions/{session_id}/sites",
+    prefix="/sessions/{code}/sites",
     tags=["Sites"]
 )
 
 
 @router.get("", response_model=List[SiteRead])
 def get_sites(
-    session_id: int,
+    code: str,
     db: Session = Depends(get_session)
 ):
-    sites = service.get_sites(db, session_id)
+    sites = service.get_sites(db, code)
 
     if sites is None:
         raise HTTPException(
@@ -35,11 +35,11 @@ def get_sites(
     status_code=status.HTTP_201_CREATED
 )
 def create_site(
-    session_id: int,
+    code: str,
     data: SiteCreate,
     db: Session = Depends(get_session)
 ):
-    site = service.create_site(db, session_id, data)
+    site = service.create_site(db, code, data)
 
     if site is None:
         raise HTTPException(
@@ -52,11 +52,11 @@ def create_site(
 
 @router.delete("/{site_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_site(
-    session_id: int,
+    code: str,
     site_id: int,
     db: Session = Depends(get_session)
 ):
-    deleted = service.delete_site(db, session_id, site_id)
+    deleted = service.delete_site(db, code, site_id)
 
     if not deleted:
         raise HTTPException(
