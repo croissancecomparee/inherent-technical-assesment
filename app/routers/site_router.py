@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session
 
 from app.core.database import get_session
+from app.schemas.paginated_response import PaginatedResponse
 from app.schemas.site import SiteCreate, SiteRead
 from app.services import site_service as service
 
@@ -13,12 +14,12 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=List[SiteRead])
+@router.get("", response_model=PaginatedResponse[SiteRead])
 def get_sites(
     code: str,
     db: Session = Depends(get_session)
 ):
-    sites = service.get_sites(db, code)
+    sites = service.get_all_sites(db, code)
 
     if sites is None:
         raise HTTPException(
